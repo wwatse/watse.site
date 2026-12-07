@@ -10,11 +10,11 @@ welcome to my first blog post. since this platform serves as both my portfolio a
 
 ## professional
 
-i recently graduated from ho technical university with a btech in computer science. more than anything else, i love solving problems. i'm obsessed with that dopamine hit when a broken piece of code finally works, and i chase it constantly.
+i hold a btech in computer science from ho technical university. more than anything else, i love solving problems. i'm obsessed with that dopamine hit when a broken piece of code finally works, and i chase it constantly.
 
 i'm also a deeply creative person. purely technical, dry programming doesn't interest me. i need a creative payoff.
 
-that's what draws me to systems engineering, especially where it meets graphics and human interfaces. i like building the layer between a system and the person using it: rendering pipelines, developer tools, editor plugins. right now i'm learning godot plugins and linux applets, and the open-source tools i use daily are the ones i'd most like to give back to.
+that's what draws me to systems programming, especially where it meets graphics and human interfaces. i like building the layer between a system and the person using it: rendering pipelines, developer tools, editor plugins. right now i'm learning godot plugins and linux applets, and the open-source tools i use daily are the ones i'd most like to give back to.
 
 ## personal
 
