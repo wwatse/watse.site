@@ -61,6 +61,34 @@ function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
+// Plain-text excerpt of the post body, used as a fallback when frontmatter
+// omits `description:`. Mirrors scripts/generate-rss.js#bodyExcerpt so the
+// homepage log and RSS feed cannot disagree about what a post is about.
+function bodyExcerpt(raw) {
+  const lines = String(raw).split(/\r?\n/);
+  let start = 0;
+  if (lines.length > 0 && lines[0].trim() === "---") {
+    for (let i = 1; i < lines.length; i += 1) {
+      if (lines[i].trim() === "---") {
+        start = i + 1;
+        break;
+      }
+    }
+  }
+  const body = lines.slice(start).join("\n").trim();
+  if (!body) return "";
+  const plain = body
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/[*_`>]/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain.length <= 200) return plain;
+  const cut = plain.slice(0, 200);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 120 ? cut.slice(0, lastSpace) : cut) + "\u2026";
+}
+
 // -------------------------------------------------------------------------
 // Loading
 // -------------------------------------------------------------------------
@@ -99,7 +127,7 @@ function loadPosts() {
       slug: slug,
       title: meta.title || slug,
       date: meta.date || "",
-      description: meta.description || "",
+      description: meta.description || bodyExcerpt(raw) || "",
       entry: rel
     });
   }
