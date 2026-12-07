@@ -171,7 +171,7 @@ function buildItem(post) {
 }
 
 function buildFeed(posts) {
-  const lastBuildDate = new Date().toUTCString();
+  const lastBuildDate = posts.length > 0 ? toRfc822(posts[0].date) : "";
   const itemsXml = posts.map(buildItem).join("\n");
 
   const lines = [
@@ -181,9 +181,12 @@ function buildFeed(posts) {
     "    <title>" + escapeXml(CHANNEL_TITLE) + "</title>",
     "    <link>" + escapeXml(CHANNEL_LINK) + "</link>",
     "    <description>" + escapeXml(CHANNEL_DESCRIPTION) + "</description>",
-    "    <language>" + CHANNEL_LANGUAGE + "</language>",
-    "    <lastBuildDate>" + escapeXml(lastBuildDate) + "</lastBuildDate>"
+    "    <language>" + CHANNEL_LANGUAGE + "</language>"
   ];
+
+  if (lastBuildDate) {
+    lines.push("    <lastBuildDate>" + escapeXml(lastBuildDate) + "</lastBuildDate>");
+  }
 
   if (itemsXml) {
     lines.push(itemsXml);
