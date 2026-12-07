@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+changed=$(git diff --cached --name-only)
+
+needs_build=0
+echo "$changed" | grep -qE '^content/posts/' && needs_build=1
+echo "$changed" | grep -qE '^scripts/(build|generate-rss)\.js$' && needs_build=1
+
+if [ "$needs_build" -eq 1 ]; then
+    echo "[pre-commit] content or generator changed - rebuilding"
+    node scripts/build.js
+    node scripts/generate-rss.js
+    git add index.html post rss.xml
+else
+    echo "[pre-commit] no content/generator changes - skipping build"
+fi

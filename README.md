@@ -40,7 +40,9 @@ runtime content engine; everything is plain HTML at request time.
 5. Commit.
 
 The pre-commit hook runs steps 3-4 automatically when the commit touches
-`content/posts/`. See `docs/adding-posts.md` for the full workflow.
+`content/posts/` or either of `scripts/build.js` / `scripts/generate-rss.js`,
+and aborts the commit if the build fails. See `docs/adding-posts.md` for the
+full workflow.
 
 ## Build commands
 
@@ -48,6 +50,16 @@ The pre-commit hook runs steps 3-4 automatically when the commit touches
     node scripts/generate-rss.js   # regenerate rss.xml
 
 Both are idempotent. Both use only Node built-ins.
+
+## Setup
+
+Enable the version-controlled pre-commit hook once per clone:
+
+    git config core.hooksPath .githooks
+
+The hook lives at `.githooks/pre-commit` and is tracked in the repo. Without
+this one-time config, `git config` is unaware of it and commits will not
+trigger a rebuild.
 
 ## Dependencies
 
