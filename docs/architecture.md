@@ -11,7 +11,7 @@ runtime content engine that has since been retired.
   - index.html - homepage with bio, works, log
   - post/<slug>/index.html - one directory per post, generated from markdown
   - 404.html - not-found page
-- One PDF (watse.pdf) served directly, one RSS feed (rss.xml).
+- One PDF (kelvin-watse-resume.pdf) served directly, one RSS feed (rss.xml).
 
 ## What gets generated
 
@@ -81,8 +81,9 @@ Frontmatter fields:
 
 - title - used in the log list and as the post page's heading
 - date - ISO format, controls sort order and RSS pubDate
-- description - one-line summary. If omitted, the RSS generator falls back
-  to the first ~200 characters of the post body.
+- description - one-line summary shown on the homepage log and in RSS. If
+  omitted, both build.js and generate-rss.js fall back to the first ~200
+  characters of the post body.
 
 ## Manifest
 
@@ -104,7 +105,9 @@ is relative to content/posts/.
 5. Commit.
 
 The pre-commit hook runs steps 3-4 automatically when the commit touches
-content/posts/.
+content/posts/ or either of scripts/build.js / scripts/generate-rss.js, and
+aborts the commit if the build fails. See ../README.md#setup for the
+one-time `git config core.hooksPath .githooks`.
 
 ## What is not generated
 
@@ -123,7 +126,7 @@ content/posts/.
     index.html                      hand-written + generated log section
     404.html                        hand-written
     rss.xml                         generated
-    watse.pdf                       served directly
+    kelvin-watse-resume.pdf         served directly
     post/<slug>/index.html          generated, one per post
     content/posts/<slug>/index.md   authored markdown
     content/posts/manifest.json     list of posts
