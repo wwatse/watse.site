@@ -16,6 +16,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { bodyExcerpt } = require("./lib/excerpt");
 
 // -------------------------------------------------------------------------
 // Config
@@ -69,35 +70,6 @@ function parseFrontmatter(raw) {
     metadata[key] = value;
   }
   return metadata;
-}
-
-// Returns a plain-text excerpt of the post body, suitable for RSS when the
-// frontmatter omits a description. Frontmatter is stripped first, then
-// Markdown syntax is roughly neutralized, and the result is truncated at a
-// word boundary near 200 characters.
-function bodyExcerpt(raw) {
-  const lines = String(raw).split(/\r?\n/);
-  let start = 0;
-  if (lines.length > 0 && lines[0].trim() === "---") {
-    for (let i = 1; i < lines.length; i += 1) {
-      if (lines[i].trim() === "---") {
-        start = i + 1;
-        break;
-      }
-    }
-  }
-  const body = lines.slice(start).join("\n").trim();
-  if (!body) return "";
-  const plain = body
-    .replace(/^#{1,6}\s+/gm, "")           // heading markers
-    .replace(/[*_`>]/g, "")                  // emphasis, code, quote markers
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")   // links -> text
-    .replace(/\s+/g, " ")
-    .trim();
-  if (plain.length <= 200) return plain;
-  const cut = plain.slice(0, 200);
-  const lastSpace = cut.lastIndexOf(" ");
-  return (lastSpace > 120 ? cut.slice(0, lastSpace) : cut) + "\u2026";
 }
 
 function escapeXml(text) {

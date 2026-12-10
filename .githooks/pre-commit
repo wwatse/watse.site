@@ -5,7 +5,7 @@ changed=$(git diff --cached --name-only)
 
 needs_build=0
 echo "$changed" | grep -qE '^content/posts/' && needs_build=1
-echo "$changed" | grep -qE '^scripts/(build|generate-rss)\.js$' && needs_build=1
+echo "$changed" | grep -qE '^scripts/' && needs_build=1
 
 if [ "$needs_build" -eq 1 ]; then
     echo "[pre-commit] content or generator changed - rebuilding"
