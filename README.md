@@ -76,6 +76,13 @@ plain HTML + CSS + woff2 + PDF and works without any toolchain.
 `package.json` exists only so `npm run build` works; it has no
 dependencies and installs nothing.
 
+## Contributing
+
+Read `CONTRIBUTING.md` before making changes. It documents the invariants
+that must hold after every commit, the file-to-consequence map (what to
+verify when you change which file), and the workflow rules shared between
+humans and AI agents.
+
 ## Website purpose
 
 A personal site and portfolio in one place. Works and posts live on the
