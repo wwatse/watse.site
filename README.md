@@ -5,8 +5,8 @@ my personal website.
 ## What this is
 
 A single-page personal site plus a small log of longer posts. Static HTML,
-one stylesheet, two self-hosted fonts. No JavaScript, no build dependencies,
-no npm.
+one stylesheet, two self-hosted fonts. No JavaScript on any page, no npm
+dependencies, no bundler.
 
 ## Structure
 
@@ -46,10 +46,18 @@ full workflow.
 
 ## Build commands
 
+Regenerate everything with one command:
+
+    npm run build
+
+Or run each script individually:
+
     node scripts/build.js          # regenerate homepage log + post pages
     node scripts/generate-rss.js   # regenerate rss.xml
 
-Both are idempotent. Both use only Node built-ins.
+Both are idempotent. Both use only Node built-ins. `npm` is a convenience
+wrapper here - `package.json` declares zero dependencies, and every command
+can be run directly with `node`.
 
 ## Setup
 
@@ -65,6 +73,8 @@ trigger a rebuild.
 
 None. Node is required to run the build scripts, but the site ships as
 plain HTML + CSS + woff2 + PDF and works without any toolchain.
+`package.json` exists only so `npm run build` works; it has no
+dependencies and installs nothing.
 
 ## Website purpose
 

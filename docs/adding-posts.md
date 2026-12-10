@@ -68,13 +68,20 @@ not appear on the homepage or in the RSS feed.
 
 ## 5. Build
 
-Run the build scripts:
+Regenerate everything with one command:
+
+    npm run build
+
+Or run each script individually:
 
     node scripts/build.js
     node scripts/generate-rss.js
 
 `build.js` regenerates the homepage log section and writes
 `post/<slug>/index.html`. `generate-rss.js` refreshes the feed.
+
+`npm` is purely a convenience wrapper - `package.json` declares zero
+dependencies. Either form works.
 
 If you commit the new post file and manifest entry, the pre-commit hook
 runs both scripts automatically.

@@ -1,0 +1,12 @@
+{
+  "name": "watse.site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Personal website and log. Static HTML, generated from markdown posts.",
+  "scripts": {
+    "build": "node scripts/build.js && node scripts/generate-rss.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
