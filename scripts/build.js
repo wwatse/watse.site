@@ -328,6 +328,53 @@ function generatePostPages(posts) {
   return written;
 }
 
+/**
+ * Remove any post/<slug>/ directories that are no longer referenced by the
+ * manifest.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * build.js only ever writes generated pages; it never deletes them. So when
+ * a slug is removed from manifest.json and its source file deleted, the
+ * previously generated post/<slug>/index.html stays on disk forever and gets
+ * committed as a stale page. This function closes that gap by treating the
+ * manifest as the source of truth for "which post directories should exist".
+ *
+ * BEHAVIOR
+ * --------
+ * Walks post/* and deletes any directory whose name is not in the current
+ * slug set. Returns the number of directories removed. Idempotent: a build
+ * with no orphans returns 0 and prints nothing.
+ *
+ * SAFETY
+ * ------
+ *   - Only touches directories inside post/.
+ *   - Only deletes directories, never files directly under post/.
+ *   - Uses recursive + force, so partial removal never throws.
+ *   - Slugs are taken from the same list loadPosts() produced, so it stays
+ *     in lockstep with what generatePostPages just wrote.
+ */
+function pruneOrphanPostDirs(posts) {
+  const OUT_DIR = path.join(ROOT, "post");
+  if (!fs.existsSync(OUT_DIR)) return 0;
+
+  const knownSlugs = new Set(posts.map((p) => p.slug).filter(Boolean));
+  const entries = fs.readdirSync(OUT_DIR, { withFileTypes: true });
+  let removed = 0;
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    if (knownSlugs.has(entry.name)) continue;
+
+    const target = path.join(OUT_DIR, entry.name);
+    fs.rmSync(target, { recursive: true, force: true });
+    console.log(`[build] pruned orphan post dir: post/${entry.name}/`);
+    removed += 1;
+  }
+
+  return removed;
+}
+
 // -------------------------------------------------------------------------
 // Main
 // -------------------------------------------------------------------------
@@ -335,10 +382,16 @@ function main() {
   const posts = loadPosts();
   updateHomepage(posts);
   const pagesWritten = generatePostPages(posts);
+  const pruned = pruneOrphanPostDirs(posts);
+
   const plural = posts.length === 1 ? "" : "s";
   const pageWord = pagesWritten === 1 ? "page" : "pages";
   console.log(`[build] ${posts.length} post${plural} written to homepage log`);
   console.log(`[build] ${pagesWritten} ${pageWord} written to /post/`);
+  if (pruned > 0) {
+    const dirWord = pruned === 1 ? "directory" : "directories";
+    console.log(`[build] pruned ${pruned} orphan ${dirWord} from /post/`);
+  }
 }
 
 main();

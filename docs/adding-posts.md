@@ -27,9 +27,9 @@ a second `---` closes the block. Only two fields are required:
 
 ### Optional: description
 
-A `description:` field is used by the RSS feed and (if you want) the
-homepage log. If omitted, the RSS generator falls back to the first ~200
-characters of the post body:
+A `description:` field is shown as the one-line summary on both the
+homepage log and in the RSS feed. If omitted, **both** `build.js` and
+`generate-rss.js` fall back to the first ~200 characters of the post body:
 
     ---
     title: your post title
