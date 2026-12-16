@@ -20,7 +20,7 @@ that's what draws me to systems programming, especially where it meets graphics 
 
 same mix of creativity and technical problem-solving: i love playing video games and making them. game dev is a hobby for now, but i wouldn't mind going pro someday.
 
-i also watch movies. *a lot* of them.
+i also watch movies. *a lot* of them. oh yeah, here's my [letterboxd](https://letterboxd.com/wwatse/).
 
 i'm a highly visual person. if you love striking visuals, storytelling, and design, it doesn't get much better than cinema.
 
