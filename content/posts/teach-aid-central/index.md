@@ -48,4 +48,4 @@ second, verification is a product. the reason parents trust the teachaid verific
 
 managing the deployment pipeline and shipping the production build to vercel was a massive lesson in modern web infrastructure. the journey from a conceptual problem to a fully deployed web application proves that with the right combination of real-time data sync, contextual ai, and a deep understanding of local user habits, it is entirely possible to build highly efficient tools to support the next generation of students in ghana.
 
-the project is still running at [teach-aid-central-nine.vercel.app](https://teach-aid-central-nine.vercel.app/) and the source is on [github](https://github.com/AkakpoErnest/teach-aid-central), in ernest's repository. the version ernest hosts is at [teach-aid-central.vercel.app](https://teach-aid-central.vercel.app/).
+the project is still running at [teach-aid-central-nine.vercel.app](https://teach-aid-central-nine.vercel.app/) and the source is on [github](https://github.com/AkakpoErnest/teach-aid-central), in ernest's repository. the version ernest hosts is at [ernest's deployment](https://teach-aid-central.vercel.app/).
