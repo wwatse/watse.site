@@ -84,6 +84,8 @@ body {
 
 a {
   color: var(--link-hyper) !important;
+  hyphens: none;
+  -webkit-hyphens: none;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 3px;
