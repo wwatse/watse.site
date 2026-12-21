@@ -273,6 +273,21 @@ a:hover {
   opacity: 0.4;
 }
 
+/* External links in the footer (socials) get the same diagonal arrow
+   used by .item-title external links. Internal footer links (rss) have
+   no target="_blank" so they stay plain. */
+.site-footer a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9l7-7M4 2h6v6' stroke='black' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9l7-7M4 2h6v6' stroke='black' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
 
 /* === 8. Post page ======================================================== */
 
